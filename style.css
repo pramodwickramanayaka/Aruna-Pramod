@@ -239,3 +239,32 @@ html.has-cur,html.has-cur a,html.has-cur button,html.has-cur .door{cursor:none}
 }
 .hfoot .st{color:var(--fg);display:flex;align-items:center;gap:.5rem}.hfoot .st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
 @media(max-width:1100px){.hfoot span:nth-child(n+2):not(:last-child){display:none}}
+
+/* =========================================================
+   VYROX promo
+   ========================================================= */
+.vy{padding-top:clamp(2rem,5vw,4rem);padding-bottom:clamp(2rem,5vw,4rem)}
+.vycard{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:2rem;padding:clamp(1.6rem,4vw,3.2rem);border:2px solid var(--fg);text-decoration:none;overflow:hidden;background:radial-gradient(30rem 20rem at 85% 50%,rgba(39,220,247,.16),transparent 70%),radial-gradient(26rem 18rem at 70% 90%,rgba(255,46,77,.16),transparent 70%),var(--bg);box-shadow:12px 12px 0 var(--acc);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.vycard:hover{transform:translate(-4px,-4px);box-shadow:18px 18px 0 var(--acc)}
+.vy-new{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1rem;padding:.25rem .8rem;border:2px solid var(--fg);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.vy-new i{width:8px;height:8px;border-radius:50%;background:#ff2e4d;box-shadow:0 0 10px #ff2e4d;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+.vycard h2{font-size:clamp(3rem,8vw,6.5rem);margin-bottom:1.2rem}
+.vycard .big2{max-width:36ch}
+.vy-row{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.vy-os{font-size:.8rem;color:var(--acc2)}
+/* the app itself: V behind, PC window in the middle, phone in front */
+.vy-art{position:relative;align-self:stretch;min-height:clamp(330px,36vw,470px);perspective:1300px}
+.vy-art>*{position:absolute;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.vy-v{left:2%;top:-12%;width:112%;transform:translate(calc(var(--px,0)*-26px),calc(var(--py,0)*-18px))}
+.vy-pc{left:12%;top:15%;width:150%;max-width:none;border-radius:10px;transform-origin:0 50%;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 40px 70px -10px rgba(0,0,0,.75);transform:translate(calc(var(--px,0)*18px),calc(var(--py,0)*12px)) rotateY(calc(-20deg + var(--px,0)*10deg)) rotateX(calc(5deg - var(--py,0)*8deg))}
+.vy-ph{left:1%;bottom:-13%;width:clamp(120px,33%,170px);border:5px solid #08090c;border-radius:22px;box-shadow:0 0 0 1px rgba(255,255,255,.28),0 30px 50px rgba(0,0,0,.65);animation:vyfloat 6s ease-in-out infinite;transform:translate(calc(var(--px,0)*46px),calc(var(--py,0)*30px)) rotate(-4deg)}
+@keyframes vyfloat{50%{translate:0 -12px}}
+/* Work page: VYROX takes the full first row */
+.card3.vyc{grid-column:1/-1;display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;padding:clamp(1.5rem,3.5vw,2.8rem);overflow:hidden;background:radial-gradient(34rem 22rem at 90% 10%,rgba(39,220,247,.2),transparent 70%),radial-gradient(30rem 20rem at 55% 100%,rgba(255,46,77,.2),transparent 70%),var(--bg)}
+.vyc-txt h3{font-size:clamp(2.4rem,5vw,4rem)}.vyc-txt .btn{margin-top:1.3rem}
+.vyc-shot{width:118%;max-width:none;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 30px 60px -10px rgba(0,0,0,.7);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card3.vyc:hover .vyc-shot{transform:translateX(-14px) scale(1.02)}
+/* VYROX in the room behind the Python door */
+.mk-shot{width:270px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px #444,0 20px 40px rgba(0,0,0,.5)}
+@media(max-width:820px){.vycard,.card3.vyc{grid-template-columns:minmax(0,1fr)}.vy-art{min-height:clamp(270px,74vw,430px)}.vy-v{left:8%;width:92%;top:-4%}.vy-pc{left:20%;top:12%;width:125%}.vy-ph{left:0;bottom:-6%;width:clamp(100px,32%,150px)}.vyc-shot{width:125%}}

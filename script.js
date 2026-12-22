@@ -1,7 +1,7 @@
 (function(){
 var $=function(s,el){return (el||document).querySelector(s)},$$=function(s,el){return [].slice.call((el||document).querySelectorAll(s))};
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-var pg=document.body.dataset.page,P=[["Home","index.html","home"],["Work","work.html","work"],["About","about.html","about"],["Contact","contact.html","contact"]];
+var pg=document.body.dataset.page,P=[["Home","index.html","home"],["Work","work.html","work"],["About","about.html","about"],["Contact","contact.html","contact"],["VYROX","vyrox/index.html","vyrox"]];
 var hd=document.createElement("header");hd.className="top";hd.innerHTML='<a class="logo" href="index.html" aria-label="Aruna Pramod home">A<br>/P</a><div class="acts"><a class="wb" href="contact.html">Say hi</a><button class="wb sq" id="mb" aria-label="Menu" aria-expanded="false">☰</button></div>';
 var mn=document.createElement("nav");mn.className="menu";mn.id="menu";mn.innerHTML=P.map(function(p){return'<a href="'+p[1]+'"'+(p[2]===pg?' class="cur"':"")+">"+p[0]+"</a>"}).join("");
 var ft=document.createElement("footer");ft.innerHTML='<span>© '+new Date().getFullYear()+' Aruna Pramod · Dream it. Build it. Improve it.</span><nav>'+P.map(function(p){return'<a href="'+p[1]+'">'+p[0]+"</a>"}).join("")+'<a href="https://github.com/pramodwickramanayaka" target="_blank" rel="noopener">GitHub</a><a href="https://www.tiktok.com/@pramod_130k" target="_blank" rel="noopener">TikTok</a></nav>';
@@ -40,11 +40,11 @@ if(fine&&!reduce){var cd=document.createElement("div"),cr=document.createElement
  var cx=innerWidth/2,cy=innerHeight/2,rx=cx,ry=cy;
  addEventListener("pointermove",function(e){cx=e.clientX;cy=e.clientY;cd.style.transform="translate("+cx+"px,"+cy+"px)"});
  (function f(){rx+=(cx-rx)*.16;ry+=(cy-ry)*.16;cr.style.transform="translate("+rx+"px,"+ry+"px)";requestAnimationFrame(f)})();
- document.addEventListener("pointerover",function(e){var t=e.target.closest(".door,.pc,.card3,a,button,input,textarea,label,.line");
+ document.addEventListener("pointerover",function(e){var t=e.target.closest(".door,.pc,.card3,.vycard,a,button,input,textarea,label,.line");
   cr.className="cur-ring";var s=$("span",cr);s.textContent="";
   if(!t)return;
   if(t.matches(".door")){cr.classList.add("big");s.textContent="Open"}
-  else if(t.matches(".pc,.card3")){cr.classList.add("big");s.textContent="View"}
+  else if(t.matches(".pc,.card3,.vycard")){cr.classList.add("big");s.textContent="View"}
   else if(t.matches("input,textarea,label"))cr.classList.add("txt");
   else cr.classList.add("hov")});
  document.addEventListener("pointerdown",function(){cr.classList.add("down")});document.addEventListener("pointerup",function(){cr.classList.remove("down")});
@@ -71,6 +71,8 @@ addEventListener("pageshow",function(){document.body.classList.remove("out")});
 // tilt + reveal
 function tilt(el){var m=+el.dataset.tilt||10;el.addEventListener("pointermove",function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform="perspective(900px) rotateX("+(-y*m).toFixed(1)+"deg) rotateY("+(x*m).toFixed(1)+"deg) scale(1.03)"});el.addEventListener("pointerleave",function(){el.style.transform=""})}
 $$("[data-tilt]").forEach(tilt);
+// VYROX card: the PC, the phone and the V move at different depths
+var vc=$(".vycard");if(vc&&fine&&!reduce){vc.addEventListener("pointermove",function(e){var r=vc.getBoundingClientRect();vc.style.setProperty("--px",((e.clientX-r.left)/r.width-.5).toFixed(3));vc.style.setProperty("--py",((e.clientY-r.top)/r.height-.5).toFixed(3))});vc.addEventListener("pointerleave",function(){vc.style.setProperty("--px",0);vc.style.setProperty("--py",0)})}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});$$(".rv").forEach(function(el){io.observe(el)});
 // contact form
 var cf=$("#cf");if(cf)cf.addEventListener("submit",function(e){e.preventDefault();var f=e.target;location.href="mailto:uhgapwickramanayaka@gmail.com?subject="+encodeURIComponent(f.subject.value)+"&body="+encodeURIComponent(f.message.value+"\n\n— "+f.name.value)});
@@ -98,7 +100,8 @@ var DOORS=[
  {key:"code",name:"Python & Arduino",plate:"PYTHON<br>+ ARDUINO",sub:"Scripts · AI · Hardware",c:"#2b2f36",d:"#121418",g:"rgba(255,215,95,.9)",rc:"#e0b23a",
   desc:"Scripts and automation tools built faster with AI, plus beginner electronics that connect code to the real world.",
   pts:["Python scripts & automation","Small apps built with AI","Arduino & C++","C# basics"],
-  work:[{n:"02",t:"Python Practice",p:"Small scripts and automation experiments.",tg:"Python",u:"https://github.com/pramodwickramanayaka?tab=repositories",m:"term"},
+  work:[{n:"★",t:"VYROX Downloader",p:"Paste a link, keep the video. A free video and audio downloader for Windows and Android, built together with my group.",tg:"Group project · Python · PySide6 · yt-dlp",u:"vyrox/index.html",m:"vyrox",cta:"Open VYROX →"},
+        {n:"02",t:"Python Practice",p:"Small scripts and automation experiments.",tg:"Python",u:"https://github.com/pramodwickramanayaka?tab=repositories",m:"term"},
         {n:"04",t:"Arduino & Hardware",p:"Beginner electronics that connect code to the real world.",tg:"Arduino · C++",u:"https://github.com/pramodwickramanayaka?tab=repositories",m:"term"}]},
  {key:"video",name:"Video Editing",plate:"VIDEO<br>EDITOR",sub:"After Effects · TikTok",c:"#e8743b",d:"#a9481a",g:"rgba(255,195,145,.95)",rc:"#e8743b",
   desc:"Short-form edits with rhythm: transitions on the beat, pacing that keeps you watching.",
@@ -128,6 +131,7 @@ if(dsec){
  var deck=$("#deck"),ci=0,active=null;
  function mock(m){
   if(m==="phone")return'<div class="mk mk-phone"><div class="mk-scr"></div></div>';
+  if(m==="vyrox")return'<div class="mk mk-shot"><img src="vyrox/images/pc-active-960.webp" width="960" height="600" alt=""></div>';
   if(m==="web")return'<div class="mk mk-web"><div class="mk-scr"></div></div>';
   if(m==="term")return'<div class="mk mk-term">$ python main.py\n> loading...\n> done in 0.42s ✓\n\n$ arduino --upload\n> LED: ON   LED: OFF\n> sensor: 24.6°C\n_</div>';
   return'<div class="mk mk-tl"><i style="top:16px;left:10px;width:60%;background:#7a4dff"></i><i style="top:38px;left:40px;width:70%;background:#e8743b"></i><i style="top:60px;left:70px;width:45%;background:#2f5bff"></i><i style="top:82px;left:10px;width:75%;background:#3ddc84"></i><i style="top:104px;left:100px;width:35%;background:#f2c94c"></i><b></b></div>'}
@@ -143,7 +147,7 @@ if(dsec){
   room.style.setProperty("--rc",d.rc);room.style.setProperty("--rg",d.g.replace(/[\d.]+\)$/,".35)"));
   $("#rk").textContent="Behind the "+d.name+" door";$("#rt").textContent=d.name;$("#rd").textContent=d.desc;
   $("#rp").innerHTML=d.pts.map(function(p){return"<li>"+p+"</li>"}).join("");
-  deck.innerHTML=d.work.map(function(w){return'<a class="pc" href="'+w.u+'" target="_blank" rel="noopener"><div><span class="n">'+w.n+'</span><h3>'+w.t+'</h3><p>'+w.p+'</p><p class="tg">'+w.tg+'</p><span class="go">Open project ↗</span></div>'+mock(w.m)+'</a>'}).join("");
+  deck.innerHTML=d.work.map(function(w){return'<a class="pc" href="'+w.u+'"'+(/^http/.test(w.u)?' target="_blank" rel="noopener"':'')+'><div><span class="n">'+w.n+'</span><h3>'+w.t+'</h3><p>'+w.p+'</p><p class="tg">'+w.tg+'</p><span class="go">'+(w.cta||'Open project ↗')+'</span></div>'+mock(w.m)+'</a>'}).join("");
   ci=0;lay();
   var r=door.getBoundingClientRect(),s=sticky.getBoundingClientRect();
   sticky.style.transformOrigin=(r.left+r.width/2-s.left)+"px "+(r.top+r.height*.55-s.top)+"px";
