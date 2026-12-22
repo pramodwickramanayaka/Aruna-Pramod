@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VYROX: video and audio downloader for Windows and Android</title>
+<meta name="description" content="Paste a link, choose a quality that really exists, and keep the video for offline viewing. Free, open source, no ads and no account.">
+<meta name="theme-color" content="#e9edf3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VYROX. Paste a link, keep the video.">
+<meta property="og:description" content="A free, open-source video and audio downloader for Windows and Android.">
+<meta property="og:image" content="https://arunapramod.dev/vyrox/images/share.jpg">
+<meta property="og:url" content="https://arunapramod.dev/vyrox/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="brand" href="#main"><img src="images/logo.svg" alt="" width="34" height="34">VYROX</a>
+  <nav aria-label="Main"><a href="#tour">Tour</a><a href="#android">Android</a><a href="#questions">Questions</a><a href="#download">Download</a><a href="https://arunapramod.dev/">Aruna Pramod ↗</a></nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <svg class="vee" viewBox="8 8 84 68" aria-hidden="true"><path d="M8 8h23l25 50-8 18z" fill="#ff2e4d"/><path d="M92 8H69L52.5 41 61 58z" fill="#27dcf7"/></svg>
+  <div class="wrap hero-grid">
+    <div class="say">
+      <h1><span>Paste a link.</span> <span>Keep the video.</span></h1>
+      <p class="lead">VYROX finds the video on a page, shows the qualities that really exist, and saves the one you choose. Watch it later without the internet.</p>
+      <div class="actions"><a class="button" id="main-download" href="#download">Download VYROX</a><a class="plain" href="#tour">See the app</a></div>
+      <p class="small">Free and open source, for Windows 10 and 11 and Android 8 or later. No ads, no account.</p>
+    </div>
+    <img class="window hero-shot" src="images/pc-detector-1920.webp" srcset="images/pc-detector-960.webp 960w, images/pc-detector-1920.webp 1920w" sizes="(max-width: 900px) 135vw, 1040px" width="1920" height="1200" alt="VYROX on Windows. A pasted link was found as a 3:42 long video, offered in 1080p, 720p, 480p and 360p with the size of each." fetchpriority="high">
+  </div>
+</section>
+
+<section class="wrap data" aria-labelledby="data-title">
+  <div>
+    <h2 id="data-title">Know what it costs before you download</h2>
+    <p>Picture and sound often arrive as two separate streams. VYROX joins them into one file. Most of your data goes to the picture, so choose the quality with care.</p>
+  </div>
+  <form class="meter" onsubmit="return false">
+    <fieldset><legend>Quality</legend><div class="pills" id="quality">
+      <label><input type="radio" name="q" value="4000"><span>1080p</span></label><label><input type="radio" name="q" value="2000" checked><span>720p</span></label><label><input type="radio" name="q" value="1000"><span>480p</span></label><label><input type="radio" name="q" value="600"><span>360p</span></label><label><input type="radio" name="q" value="0"><span>MP3</span></label>
+    </div></fieldset>
+    <label class="length" for="length">Length <output id="minutes" for="length">10 minutes</output></label>
+    <input type="range" id="length" min="1" max="120" value="10">
+    <div class="streams" aria-hidden="true"><div class="stream picture"><i id="bar-v"></i></div><div class="stream sound"><i id="bar-a"></i></div></div>
+    <dl><div><dt><i class="key red"></i>Picture</dt><dd id="size-v">150 MB</dd></div><div><dt><i class="key cyan"></i>Sound</dt><dd id="size-a">10 MB</dd></div><div class="total"><dt>One file</dt><dd id="size-t" aria-live="polite">160 MB</dd></div></dl>
+    <p class="small">Estimates for typical web video. The app shows the size that the site reports, when it reports one.</p>
+  </form>
+</section>
+
+<section class="tour" id="tour" aria-labelledby="tour-title">
+  <div class="wrap">
+    <h2 id="tour-title">Look around the Windows app</h2>
+    <div class="tour-grid">
+      <div class="tabs" role="tablist" aria-label="Pages of the app">
+        <button role="tab" id="t-detector" aria-controls="screen" aria-selected="true" data-alt="The detector page with a found video and its qualities">Smart detector<small>Tries several methods until one finds the video, and tells you why when none does.</small></button>
+        <button role="tab" id="t-active" aria-controls="screen" aria-selected="false" tabindex="-1" data-alt="Three downloads running with speed, progress and time left">Active downloads<small>Pause, continue, limit the speed or set a start time. Downloads survive a restart.</small></button>
+        <button role="tab" id="t-batch" aria-controls="screen" aria-selected="false" tabindex="-1" data-alt="A list of six links ready to download together">Batch downloads<small>Paste many links or a playlist, and use one quality for all of them.</small></button>
+        <button role="tab" id="t-converter" aria-controls="screen" aria-selected="false" tabindex="-1" data-alt="The converter with two files and the trim tool open">Media converter<small>Make MP3s, trim, compress, change the format or add subtitles.</small></button>
+        <button role="tab" id="t-completed" aria-controls="screen" aria-selected="false" tabindex="-1" data-alt="Finished downloads with their quality, size and date">Completed<small>Everything you saved, searchable, and stored on your computer only.</small></button>
+      </div>
+      <div role="tabpanel" id="screen" aria-labelledby="t-detector"><img class="window" id="screen-image" src="images/pc-detector-1920.webp" width="1920" height="1200" loading="lazy" alt="The detector page with a found video and its qualities"></div>
+    </div>
+  </div>
+</section>
+
+<section class="android" id="android" aria-labelledby="android-title">
+  <div class="wrap android-grid">
+    <div>
+      <h2 id="android-title">On your phone, press Share</h2>
+      <p>Press Share on a video in another app and choose VYROX. Pick a quality or MP3, then carry on with something else while it downloads.</p>
+      <p>A lost connection is no problem: the download continues where it stopped. Finished files are in <b>Download/VYROX</b>. You can also make it wait for Wi-Fi.</p>
+      <a class="button ink" href="downloads/VYROX-1.0.0.apk" download>Download the Android beta</a>
+      <p class="small">APK, 11.8 MB, Android 8 or later. This is a first beta. Live streams, the converter and the built-in browser are in the Windows version only.</p>
+    </div>
+    <div class="phones">
+      <img src="images/phone-find.webp" width="780" height="1600" loading="lazy" alt="VYROX on Android showing a found video with a list of qualities">
+      <img src="images/phone-downloads.webp" width="780" height="1600" loading="lazy" alt="VYROX on Android with two running and two finished downloads">
+    </div>
+  </div>
+</section>
+
+<section class="wrap limits" aria-labelledby="limits-title">
+  <h2 id="limits-title">What VYROX will not do</h2>
+  <div class="limits-text">
+    <p>It does not break copy protection (DRM) and does not go around payments, private pages or sign-ins. When one of these is the reason, it tells you so.</p>
+    <p>Download only what you own, what is free to share, or what you have permission to save. Some sites, YouTube among them, do not allow downloading without permission. You are responsible for following the law and each site’s terms.</p>
+  </div>
+</section>
+
+<section class="get" id="download" aria-labelledby="download-title">
+  <div class="wrap">
+    <h2 id="download-title">Download version 1.0.0</h2>
+    <ul class="files">
+      <li><div><h3>Windows installer</h3><p>Best for most people. Adds shortcuts and an uninstaller.</p></div><span>211 MB</span><a class="button" href="https://github.com/pramodwickramanayaka/VYROX/releases/latest/download/VYROX_Downloader_Setup.exe">Download installer</a></li>
+      <li><div><h3>Windows portable</h3><p>For a USB stick. Unzip it and start VYROX_Downloader.exe.</p></div><span>Soon</span><!-- <a class="button line" href="https://github.com/pramodwickramanayaka/VYROX/releases/latest/download/VYROX_Portable_1.0.0_win64.zip">Download ZIP</a> --><span class="button line" role="link" aria-disabled="true" title="Coming soon" style="opacity:.5;cursor:not-allowed;pointer-events:none">Coming soon</span></li>
+      <li><div><h3>Windows single file</h3><p>One EXE without the built-in browser.</p></div><span>Soon</span><!-- <a class="button line" href="https://github.com/pramodwickramanayaka/VYROX/releases/latest/download/VYROX_Downloader.exe">Download EXE</a> --><span class="button line" role="link" aria-disabled="true" title="Coming soon" style="opacity:.5;cursor:not-allowed;pointer-events:none">Coming soon</span></li>
+      <li><div><h3>Android beta</h3><p>For Android 8 or later.</p></div><span>12 MB</span><a class="button line" href="downloads/VYROX-1.0.0.apk" download>Download APK</a></li>
+      <li><div><h3>Source code</h3><p>For developers. GNU GPL version 3.</p></div><span>1 MB</span><a class="button line" href="downloads/VYROX_Source_1.0.0.zip" download>Download source</a></li>
+    </ul>
+    <p class="small">The Windows version needs 64-bit Windows 10 (1809 or later) or Windows 11.</p>
+  </div>
+</section>
+
+<section class="wrap faq" id="questions" aria-labelledby="faq-title">
+  <h2 id="faq-title">Questions</h2>
+  <div>
+    <details><summary>Why does Windows or Android show a warning?</summary><p>VYROX is not signed with a paid Windows certificate and is not in the Play Store, so both systems warn about it. On Windows, choose “More info”, then “Run anyway”. On Android, allow your browser or file manager to install unknown apps. Continue only if you downloaded the file from this page.</p></details>
+    <details><summary>Which sites work?</summary><p>VYROX uses yt-dlp, an open-source engine that knows a large number of video sites, and adds its own page reader for others. Sites change often, so none can be promised. If one stops working, update the engine inside the app first.</p></details>
+    <details><summary>How fast does it download?</summary><p>As fast as your connection and the site allow. VYROX has no speed limit of its own, and you can set one on Windows if other apps need the connection.</p></details>
+    <details><summary>Does VYROX collect anything about me?</summary><p>No. There is no account, no advertising and no tracking. Your list of downloads stays on your device.</p></details>
+    <details><summary>Is it really free?</summary><p>Yes. The source code is open under the GNU GPL version 3, so anyone can read, change and share it under the same terms.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>Made by <a href="https://arunapramod.dev">Aruna Pramod</a> in Sri Lanka.</p>
+  <p class="small">VYROX is not connected with any video site. The videos in the screenshots are samples made for this page.</p>
+</div></footer>
+<script src="js/main.js" defer></script>
+</body>
+</html>
